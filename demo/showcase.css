@@ -1,13 +1,13 @@
-/* Component showcase layout — full-page dark shell (overrides global index.css light body) */
+/* Component showcase layout — theme-aware shell */
 
 html:has(.neon-showcase),
 body:has(.neon-showcase) {
-  background: #000000;
-  color-scheme: dark;
+  background: var(--neon-bg);
+  color-scheme: light dark;
 }
 
 #root:has(.neon-showcase) {
-  background: #000000;
+  background: var(--neon-bg);
 }
 
 .neon-showcase {
@@ -126,7 +126,7 @@ body:has(.neon-showcase) {
   font-size: 0.875em;
   padding: 0.1em 0.35em;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--neon-code-bg, rgba(255, 255, 255, 0.08));
   color: var(--neon-text);
 }
 
@@ -183,14 +183,14 @@ body:has(.neon-showcase) {
   max-width: none;
 }
 
-.neon-showcase .neon-footer {
+.neon-showcase .neon-welcome-screen {
   padding: 0;
   position: static;
   border: none;
   background: transparent;
 }
 
-.neon-showcase .neon-footer__inner {
+.neon-showcase .neon-welcome-screen__inner {
   max-width: none;
 }
 
@@ -235,7 +235,7 @@ body:has(.neon-showcase) {
   height: 2rem;
   border-radius: 50%;
   border: 1px solid var(--neon-border);
-  background: #1a1a1a;
+  background: var(--neon-surface);
   color: var(--neon-muted);
   font-size: 0.65rem;
   display: flex;
@@ -255,4 +255,43 @@ body:has(.neon-showcase) {
 
 .neon-showcase .neon-showcase-toggle input {
   accent-color: var(--neon-purple);
+}
+
+/* Theme toggle — Light / Dark / System */
+.neon-showcase__theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--neon-border);
+  background: var(--neon-surface);
+}
+
+.neon-showcase__theme-btn {
+  padding: 0.3rem 0.65rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--neon-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.neon-showcase__theme-btn:hover {
+  color: var(--neon-text);
+}
+
+.neon-showcase__theme-btn--active {
+  background: var(--neon-purple);
+  color: #ffffff;
+}
+
+.neon-showcase__top-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
 }

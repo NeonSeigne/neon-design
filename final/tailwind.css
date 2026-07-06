@@ -1,0 +1,795 @@
+/**
+ * Neon.ai — Tailwind CSS v4 + MD3 token bridge
+ * @see https://tailwindcss.com/docs
+ * @see https://material-web.dev/theming/color/
+ */
+
+@import url('https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.css');
+@import url('https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-mono/style.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+
+/* Neon.ai palette — use neon-* utilities, NOT default indigo/violet/slate for brand UI */
+@theme {
+  --color-neon-primary: #814ac8;
+  --color-neon-on-primary: #ffffff;
+  --color-neon-primary-container: #2d1f45;
+  --color-neon-on-primary-container: #e8deff;
+  --color-neon-secondary: #ccccff;
+  --color-neon-on-secondary: #1a1b22;
+  --color-neon-secondary-container: #1a2e38;
+  --color-neon-on-secondary-container: #ffffff;
+  --color-neon-tertiary: #22add8;
+  --color-neon-on-tertiary: #ffffff;
+  --color-neon-tertiary-container: #123540;
+  --color-neon-on-tertiary-container: #b8eeff;
+  --color-neon-error: #ff3b30;
+  --color-neon-on-error: #ffffff;
+  --color-neon-error-container: #4a1512;
+  --color-neon-on-error-container: #ffdad6;
+  --color-neon-surface-dim: #0d0e12;
+  --color-neon-surface: #12141a;
+  --color-neon-surface-bright: #161820;
+  --color-neon-surface-container-lowest: #0a0b0f;
+  --color-neon-surface-container-low: #161820;
+  --color-neon-surface-container: #0d0d0d;
+  --color-neon-surface-container-high: #22252e;
+  --color-neon-surface-container-highest: #282b36;
+  --color-neon-on-surface: #f8f9fa;
+  --color-neon-on-surface-variant: #ccccff;
+  --color-neon-outline: rgba(255, 255, 255, 0.1);
+  --color-neon-outline-variant: rgba(204, 204, 255, 0.1);
+  --color-neon-chat-bubble-agent: #3a3a3c;
+  --color-neon-chat-bubble-agent-on: #ffffff;
+  --color-neon-chat-bubble-user: #0a84ff;
+  --color-neon-chat-bubble-user-on: #ffffff;
+  --color-neon-composer-surface: #22252e;
+  --color-neon-composer-on-surface: #f8f9fa;
+  --color-neon-composer-border: rgba(204, 204, 255, 0.1);
+  --color-neon-composer-placeholder: #ccccff;
+  --color-neon-action-emphasis: #ffffff;
+
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  --radius-neon-xs: 4px;
+  --radius-neon-sm: 8px;
+  --radius-neon-md: 12px;
+  --radius-neon-lg: 16px;
+  --radius-neon-xl: 28px;
+  --radius-neon-full: 9999px;
+
+  --spacing-neon-1: 4px;
+  --spacing-neon-2: 8px;
+  --spacing-neon-4: 16px;
+  --spacing-neon-6: 24px;
+  --spacing-neon-8: 32px;
+}
+
+@layer base {
+  html:has(.neon-design-root),
+  body:has(.neon-design-root) {
+    @apply bg-neon-surface-dim text-neon-on-surface font-sans antialiased;
+  }
+
+  /* Bridge Tailwind @theme tokens → @material/web MD3 sys colors */
+  .neon-design-root {
+    color-scheme: dark;
+
+    --md-sys-color-primary: var(--color-neon-primary);
+    --md-sys-color-on-primary: var(--color-neon-on-primary);
+    --md-sys-color-primary-container: var(--color-neon-primary-container);
+    --md-sys-color-on-primary-container: var(--color-neon-on-primary-container);
+    --md-sys-color-secondary: var(--color-neon-secondary);
+    --md-sys-color-on-secondary: var(--color-neon-on-secondary);
+    --md-sys-color-secondary-container: var(--color-neon-secondary-container);
+    --md-sys-color-on-secondary-container: var(--color-neon-on-secondary-container);
+    --md-sys-color-tertiary: var(--color-neon-tertiary);
+    --md-sys-color-on-tertiary: var(--color-neon-on-tertiary);
+    --md-sys-color-tertiary-container: var(--color-neon-tertiary-container);
+    --md-sys-color-on-tertiary-container: var(--color-neon-on-tertiary-container);
+    --md-sys-color-error: var(--color-neon-error);
+    --md-sys-color-on-error: var(--color-neon-on-error);
+    --md-sys-color-error-container: var(--color-neon-error-container);
+    --md-sys-color-on-error-container: var(--color-neon-on-error-container);
+    --md-sys-color-background: var(--color-neon-surface-dim);
+    --md-sys-color-on-background: var(--color-neon-on-surface);
+    --md-sys-color-surface: var(--color-neon-surface);
+    --md-sys-color-on-surface: var(--color-neon-on-surface);
+    --md-sys-color-surface-dim: var(--color-neon-surface-dim);
+    --md-sys-color-surface-bright: var(--color-neon-surface-bright);
+    --md-sys-color-surface-container-lowest: var(--color-neon-surface-container-lowest);
+    --md-sys-color-surface-container-low: var(--color-neon-surface-container-low);
+    --md-sys-color-surface-container: var(--color-neon-surface-container);
+    --md-sys-color-surface-container-high: var(--color-neon-surface-container-high);
+    --md-sys-color-surface-container-highest: var(--color-neon-surface-container-highest);
+    --md-sys-color-on-surface-variant: var(--color-neon-on-surface-variant);
+    --md-sys-color-outline: var(--color-neon-outline);
+    --md-sys-color-outline-variant: var(--color-neon-outline-variant);
+
+    --md-sys-typescale-label-large-font: var(--font-sans);
+    --md-sys-typescale-label-large-weight: 500;
+    --md-sys-typescale-label-large-size: 0.9375rem;
+    --md-sys-typescale-label-large-line-height: 1.25rem;
+
+    --md-filled-button-container-shape: var(--radius-neon-full);
+    --md-filled-tonal-button-container-shape: var(--radius-neon-full);
+    --md-outlined-button-container-shape: var(--radius-neon-full);
+    --md-text-button-container-shape: var(--radius-neon-full);
+    --md-elevated-button-container-shape: var(--radius-neon-full);
+
+    --md-filled-button-container-height: 44px;
+    --md-filled-tonal-button-container-height: 44px;
+    --md-outlined-button-container-height: 44px;
+    --md-elevated-button-container-height: 44px;
+
+    --md-outlined-icon-button-container-shape: var(--radius-neon-full);
+    --md-filled-icon-button-container-shape: var(--radius-neon-full);
+    --md-filled-tonal-icon-button-container-shape: var(--radius-neon-full);
+    --md-outlined-icon-button-container-width: 44px;
+    --md-outlined-icon-button-container-height: 44px;
+    --md-filled-icon-button-container-width: 44px;
+    --md-filled-icon-button-container-height: 44px;
+    --md-filled-tonal-icon-button-container-width: 44px;
+    --md-filled-tonal-icon-button-container-height: 44px;
+
+    --md-filled-icon-button-container-color: var(--md-sys-color-primary);
+    --md-filled-icon-button-icon-color: var(--md-sys-color-on-primary);
+    --md-filled-icon-button-hover-icon-color: var(--md-sys-color-on-primary);
+    --md-filled-icon-button-focus-icon-color: var(--md-sys-color-on-primary);
+    --md-filled-icon-button-pressed-icon-color: var(--md-sys-color-on-primary);
+
+    --md-outlined-icon-button-icon-color: var(--color-neon-action-emphasis);
+    --md-outlined-icon-button-hover-icon-color: var(--color-neon-action-emphasis);
+    --md-outlined-icon-button-focus-icon-color: var(--color-neon-action-emphasis);
+    --md-outlined-icon-button-pressed-icon-color: var(--color-neon-action-emphasis);
+    --md-outlined-icon-button-outline-color: var(--color-neon-action-emphasis);
+    --md-outlined-icon-button-pressed-outline-color: var(--color-neon-action-emphasis);
+    --md-outlined-icon-button-hover-state-layer-color: var(--color-neon-action-emphasis);
+
+    --md-elevated-button-label-text-color: var(--color-neon-action-emphasis);
+    --md-elevated-button-hover-label-text-color: var(--color-neon-action-emphasis);
+    --md-elevated-button-focus-label-text-color: var(--color-neon-action-emphasis);
+    --md-elevated-button-pressed-label-text-color: var(--color-neon-action-emphasis);
+    --md-elevated-button-icon-color: var(--color-neon-action-emphasis);
+    --md-elevated-button-hover-icon-color: var(--color-neon-action-emphasis);
+    --md-elevated-button-focus-icon-color: var(--color-neon-action-emphasis);
+    --md-elevated-button-pressed-icon-color: var(--color-neon-action-emphasis);
+
+    --md-outlined-button-label-text-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-hover-label-text-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-focus-label-text-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-pressed-label-text-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-outline-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-pressed-outline-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-icon-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-hover-icon-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-focus-icon-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-pressed-icon-color: var(--color-neon-action-emphasis);
+    --md-outlined-button-hover-state-layer-color: var(--color-neon-action-emphasis);
+
+    --md-text-button-label-text-color: var(--color-neon-action-emphasis);
+    --md-text-button-hover-label-text-color: var(--color-neon-action-emphasis);
+    --md-text-button-focus-label-text-color: var(--color-neon-action-emphasis);
+    --md-text-button-pressed-label-text-color: var(--color-neon-action-emphasis);
+    --md-text-button-icon-color: var(--color-neon-action-emphasis);
+    --md-text-button-hover-icon-color: var(--color-neon-action-emphasis);
+    --md-text-button-focus-icon-color: var(--color-neon-action-emphasis);
+    --md-text-button-pressed-icon-color: var(--color-neon-action-emphasis);
+    --md-text-button-hover-state-layer-color: var(--color-neon-action-emphasis);
+  }
+
+  .neon-design-root[data-theme='light'] {
+    color-scheme: light;
+    --color-neon-primary: #814ac8;
+    --color-neon-on-primary: #ffffff;
+    --color-neon-primary-container: #f3ebff;
+    --color-neon-on-primary-container: #4a2d73;
+    --color-neon-secondary: #6b6ba8;
+    --color-neon-on-secondary: #ffffff;
+    --color-neon-secondary-container: #e8e8f5;
+    --color-neon-on-secondary-container: #2d2d4a;
+    --color-neon-tertiary: #22add8;
+    --color-neon-on-tertiary: #ffffff;
+    --color-neon-tertiary-container: #d0f0fa;
+    --color-neon-on-tertiary-container: #0a3d4d;
+    --color-neon-error: #ff3b30;
+    --color-neon-on-error: #ffffff;
+    --color-neon-error-container: #ffdad6;
+    --color-neon-on-error-container: #690005;
+    --color-neon-surface-dim: #e8e8ed;
+    --color-neon-surface: #ffffff;
+    --color-neon-surface-bright: #ffffff;
+    --color-neon-surface-container-lowest: #ffffff;
+    --color-neon-surface-container-low: #f5f5f7;
+    --color-neon-surface-container: #f2f2f7;
+    --color-neon-surface-container-high: #e5e5ea;
+    --color-neon-surface-container-highest: #d1d1d6;
+    --color-neon-on-surface: #1a1b22;
+    --color-neon-on-surface-variant: #5c5c7a;
+    --color-neon-outline: rgba(0, 0, 0, 0.12);
+    --color-neon-outline-variant: rgba(129, 74, 200, 0.12);
+    --color-neon-chat-bubble-agent: #e9e9eb;
+    --color-neon-chat-bubble-agent-on: #000000;
+    --color-neon-chat-bubble-user: #0a84ff;
+    --color-neon-chat-bubble-user-on: #ffffff;
+    --color-neon-composer-surface: #f2f2f7;
+    --color-neon-composer-on-surface: #1a1b22;
+    --color-neon-composer-border: rgba(0, 0, 0, 0.12);
+    --color-neon-composer-placeholder: #8e8e93;
+    --color-neon-action-emphasis: #814ac8;
+    --neon-chat-bubble-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --neon-chat-bubble-shadow-user: 0 1px 2px rgba(0, 0, 0, 0.1);
+    --neon-composer-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .neon-design-root:not([data-theme='dark']) {
+      color-scheme: light;
+      --color-neon-primary: #814ac8;
+      --color-neon-on-primary: #ffffff;
+      --color-neon-primary-container: #f3ebff;
+      --color-neon-on-primary-container: #4a2d73;
+      --color-neon-secondary: #6b6ba8;
+      --color-neon-on-secondary: #ffffff;
+      --color-neon-secondary-container: #e8e8f5;
+      --color-neon-on-secondary-container: #2d2d4a;
+      --color-neon-tertiary: #22add8;
+      --color-neon-on-tertiary: #ffffff;
+      --color-neon-tertiary-container: #d0f0fa;
+      --color-neon-on-tertiary-container: #0a3d4d;
+      --color-neon-error: #ff3b30;
+      --color-neon-on-error: #ffffff;
+      --color-neon-error-container: #ffdad6;
+      --color-neon-on-error-container: #690005;
+      --color-neon-surface-dim: #e8e8ed;
+      --color-neon-surface: #ffffff;
+      --color-neon-surface-bright: #ffffff;
+      --color-neon-surface-container-lowest: #ffffff;
+      --color-neon-surface-container-low: #f5f5f7;
+      --color-neon-surface-container: #f2f2f7;
+      --color-neon-surface-container-high: #e5e5ea;
+      --color-neon-surface-container-highest: #d1d1d6;
+      --color-neon-on-surface: #1a1b22;
+      --color-neon-on-surface-variant: #5c5c7a;
+      --color-neon-outline: rgba(0, 0, 0, 0.12);
+      --color-neon-outline-variant: rgba(129, 74, 200, 0.12);
+      --color-neon-chat-bubble-agent: #e9e9eb;
+      --color-neon-chat-bubble-agent-on: #000000;
+      --color-neon-chat-bubble-user: #0a84ff;
+      --color-neon-chat-bubble-user-on: #ffffff;
+      --color-neon-composer-surface: #f2f2f7;
+      --color-neon-composer-on-surface: #1a1b22;
+      --color-neon-composer-border: rgba(0, 0, 0, 0.12);
+      --color-neon-composer-placeholder: #8e8e93;
+      --color-neon-action-emphasis: #814ac8;
+      --neon-chat-bubble-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --neon-chat-bubble-shadow-user: 0 1px 2px rgba(0, 0, 0, 0.1);
+      --neon-composer-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  .neon-design-root h1,
+  .neon-design-root h2,
+  .neon-design-root h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* MD panel — Tailwind layout + MD3 tonal surface */
+  .neon-panel {
+    @apply rounded-neon-lg border border-neon-outline-variant bg-neon-surface-container p-5;
+  }
+
+  .neon-section-head {
+    @apply mb-4;
+  }
+
+  .neon-section-head h2 {
+    @apply m-0 text-xl font-semibold tracking-tight text-neon-on-surface;
+  }
+
+  .neon-section-head p {
+    @apply mt-1 mb-0 text-sm leading-relaxed text-neon-on-surface-variant;
+  }
+
+  /* ——— @material/web buttons ——— */
+
+  .md-button-host {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .md-icon-button-host {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .md-button-label {
+    display: contents;
+  }
+
+  .md-button-doc-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-radius: var(--radius-neon-lg);
+    border: 1px solid var(--color-neon-outline-variant);
+    background-color: var(--color-neon-surface-container);
+    padding: calc(var(--spacing) * 5);
+  }
+
+  .md-button-doc-block {
+    display: block;
+    width: 100%;
+  }
+
+  .md-doc-lead {
+    margin-top: 0;
+    margin-bottom: calc(var(--spacing) * 4);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-neon-on-surface-variant);
+  }
+
+  .neon-design-root md-elevated-button,
+  .neon-design-root md-filled-button,
+  .neon-design-root md-filled-tonal-button,
+  .neon-design-root md-outlined-button,
+  .neon-design-root md-text-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    vertical-align: middle;
+    font-family: var(--font-sans);
+    /* Tailwind preflight zeros host padding — restore Material Web :host spacing */
+    padding-inline-start: var(--_leading-space);
+    padding-inline-end: var(--_trailing-space);
+    padding-block: calc(
+      (var(--_container-height) - max(var(--_label-text-line-height), var(--_icon-size))) / 2
+    );
+  }
+
+  .neon-design-root md-outlined-icon-button,
+  .neon-design-root md-filled-icon-button,
+  .neon-design-root md-filled-tonal-icon-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    vertical-align: middle;
+    font-family: var(--font-sans);
+  }
+
+  /* Default elevated — filled tonal + surface container + shadow (matches md-elevated-button) */
+  .neon-design-root md-filled-tonal-icon-button.md-icon-button--elevated {
+    --md-filled-tonal-icon-button-container-color: var(--md-sys-color-surface);
+    --md-filled-tonal-icon-button-icon-color: var(--color-neon-action-emphasis);
+    --md-filled-tonal-icon-button-hover-icon-color: var(--color-neon-action-emphasis);
+    --md-filled-tonal-icon-button-focus-icon-color: var(--color-neon-action-emphasis);
+    --md-filled-tonal-icon-button-pressed-icon-color: var(--color-neon-action-emphasis);
+    --md-filled-tonal-icon-button-hover-state-layer-color: var(--color-neon-action-emphasis);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  }
+
+  .neon-design-root[data-theme='light'] md-filled-tonal-icon-button.md-icon-button--elevated {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.08),
+      0 1px 3px 1px rgba(0, 0, 0, 0.06);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .neon-design-root:not([data-theme='dark']) md-filled-tonal-icon-button.md-icon-button--elevated {
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.08),
+        0 1px 3px 1px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  /* Ghost — transparent circular hit target, no elevation shadow */
+  .neon-design-root md-filled-tonal-icon-button.md-icon-button--ghost {
+    --md-filled-tonal-icon-button-container-color: transparent;
+    --md-filled-tonal-icon-button-icon-color: var(--md-sys-color-on-surface-variant);
+    --md-filled-tonal-icon-button-hover-icon-color: var(--md-sys-color-on-surface);
+    --md-filled-tonal-icon-button-focus-icon-color: var(--md-sys-color-on-surface);
+    --md-filled-tonal-icon-button-pressed-icon-color: var(--md-sys-color-on-surface);
+    --md-filled-tonal-icon-button-hover-state-layer-color: var(--md-sys-color-on-surface);
+    box-shadow: none;
+  }
+
+  /* Scoped tertiary role — system / pipeline actions only */
+  .md-btn-tertiary {
+    --md-filled-button-container-color: var(--md-sys-color-tertiary);
+    --md-filled-button-label-text-color: var(--md-sys-color-on-tertiary);
+    --md-filled-button-hover-state-layer-color: var(--md-sys-color-on-tertiary);
+    --md-filled-button-pressed-state-layer-color: var(--md-sys-color-on-tertiary);
+    --md-filled-button-focus-label-text-color: var(--md-sys-color-on-tertiary);
+    --md-filled-button-hover-label-text-color: var(--md-sys-color-on-tertiary);
+    --md-filled-button-pressed-label-text-color: var(--md-sys-color-on-tertiary);
+    --md-filled-button-icon-color: var(--md-sys-color-on-tertiary);
+  }
+
+  /* Doc layout — material-web.dev/components/button/ format */
+  .md-button-types-row,
+  .md-button-demo-row {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .md-doc-subsection {
+    @apply mb-8 last:mb-0;
+  }
+
+  .md-doc-subsection h3 {
+    @apply m-0 mb-2 text-base font-semibold text-neon-on-surface;
+  }
+
+  .md-doc-subsection p {
+    @apply mt-0 mb-4 text-sm leading-relaxed text-neon-on-surface-variant;
+  }
+
+  .md-doc-code {
+    @apply mt-3 overflow-x-auto rounded-neon-sm bg-neon-surface-container-high p-4 font-mono text-xs leading-relaxed text-neon-on-surface;
+  }
+
+  .md-doc-code code {
+    @apply whitespace-pre;
+  }
+
+  .md-doc-h4 {
+    @apply m-0 mb-3 text-sm font-semibold uppercase tracking-wide text-neon-on-surface-variant;
+  }
+
+  /* ——— Chat bubble ——— */
+
+  .neon-chat-row {
+    @apply mb-3 flex w-full items-end gap-[0.65rem];
+  }
+
+  .neon-chat-row--agent {
+    @apply justify-start;
+  }
+
+  .neon-chat-row--user {
+    @apply justify-end;
+  }
+
+  .neon-chat-bubble-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .neon-chat-row--user .neon-chat-bubble-wrap {
+    max-width: min(85%, 520px);
+    align-items: flex-end;
+  }
+
+  .neon-chat-row--agent .neon-chat-bubble-wrap {
+    display: inline-flex;
+    max-width: calc(100% - 3rem);
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .neon-chat-bubble-name {
+    @apply mb-[0.35rem] px-[0.35rem] text-[0.7rem] font-bold uppercase tracking-wider text-neon-on-surface-variant;
+  }
+
+  .neon-chat-row--user .neon-chat-bubble-name {
+    @apply text-right text-neon-primary;
+  }
+
+  .neon-chat-row--agent .neon-chat-bubble-name {
+    @apply text-neon-primary;
+  }
+
+  .neon-chat-bubble {
+    @apply relative break-words text-[0.95rem] leading-[1.55];
+    padding: 0.85rem 1.1rem;
+    border-radius: 1.15rem;
+    box-shadow: var(--neon-chat-bubble-shadow, 0 4px 16px rgba(0, 0, 0, 0.25));
+  }
+
+  .neon-chat-row--agent .neon-chat-bubble.neon-chat-bubble--agent {
+    background-color: var(--neon-chat-bubble-bg, var(--color-neon-chat-bubble-agent));
+    color: var(--neon-chat-bubble-text, var(--color-neon-chat-bubble-agent-on));
+    border-bottom-left-radius: 0.35rem;
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .neon-chat-row--user .neon-chat-bubble.neon-chat-bubble--user {
+    background-color: var(--neon-chat-bubble-bg, var(--color-neon-chat-bubble-user));
+    color: var(--neon-chat-bubble-text, var(--color-neon-chat-bubble-user-on));
+    border-bottom-right-radius: 0.35rem;
+    white-space: pre-wrap;
+    box-shadow: var(--neon-chat-bubble-shadow-user, 0 1px 2px rgba(0, 0, 0, 0.25));
+  }
+
+  .neon-chat-bubble-md p {
+    @apply mb-[0.65em] mt-0;
+  }
+
+  .neon-chat-bubble-md p:last-child {
+    @apply mb-0;
+  }
+
+  .neon-chat-bubble-md ul,
+  .neon-chat-bubble-md ol {
+    @apply my-[0.5em] pl-[1.25em];
+  }
+
+  .neon-chat-bubble-md code {
+    @apply rounded-neon-xs px-[0.35em] py-[0.1em] text-[0.88em];
+    background: rgba(129, 74, 200, 0.18);
+  }
+
+  .neon-chat-bubble-md pre {
+    @apply my-[0.5em] overflow-x-auto rounded-neon-sm p-[0.65rem];
+    background: var(--color-neon-surface-container-high);
+  }
+
+  .neon-chat-bubble-md pre code {
+    @apply bg-transparent p-0;
+  }
+
+  .neon-chat-bubble-md a {
+    @apply text-neon-primary;
+  }
+
+  .neon-chat-loading {
+    @apply inline-flex items-end gap-0 font-bold tracking-widest;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .neon-chat-loading span {
+    animation: neon-chat-dot 1.4s infinite ease-in-out both;
+  }
+
+  .neon-chat-loading span:nth-child(1) {
+    animation-delay: 0s;
+  }
+
+  .neon-chat-loading span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .neon-chat-loading span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  /* Showcase-only color picker controls */
+  .neon-chat-color-controls {
+    @apply mb-4 flex flex-wrap items-end gap-4;
+  }
+
+  .neon-chat-color-control {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .neon-chat-color-control label {
+    @apply text-xs font-semibold uppercase tracking-wide text-neon-on-surface-variant;
+  }
+
+  .neon-chat-color-control-row {
+    @apply flex items-center gap-2;
+  }
+
+  .neon-chat-color-control input[type='color'] {
+    @apply h-9 w-12 cursor-pointer rounded-neon-sm border border-neon-outline-variant bg-transparent p-0.5;
+  }
+
+  .neon-chat-color-reset {
+    @apply rounded-neon-full border border-neon-outline-variant px-3 py-1.5 text-xs font-medium text-neon-on-surface-variant transition-colors;
+  }
+
+  .neon-chat-color-reset:hover {
+    @apply border-neon-primary text-neon-on-surface;
+  }
+
+  /* ——— Context meter (header center slot) ——— */
+
+  .neon-context-meter {
+    @apply mx-auto flex w-full max-w-[11rem] flex-col gap-1;
+  }
+
+  .neon-context-meter__head {
+    @apply flex items-center justify-between gap-2;
+  }
+
+  .neon-context-meter__label {
+    @apply text-[0.6875rem] font-semibold uppercase tracking-wide text-neon-on-surface-variant;
+  }
+
+  .neon-context-meter__value {
+    @apply text-[0.6875rem] font-medium tabular-nums text-neon-on-surface;
+  }
+
+  .neon-design-root .neon-context-meter md-linear-progress {
+    width: 100%;
+    --md-linear-progress-track-height: 4px;
+    --md-linear-progress-active-indicator-height: 4px;
+    --md-linear-progress-track-shape: 9999px;
+    --md-linear-progress-active-indicator-color: var(--md-sys-color-primary);
+    --md-linear-progress-track-color: var(--md-sys-color-surface-container-high);
+  }
+}
+
+@keyframes neon-chat-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Composer — unlayered so final styles beat legacy/neon-design.css */
+.neon-composer--final.neon-composer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.neon-composer--final .neon-composer-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.375rem 0.375rem 0.625rem;
+  border: 1px solid var(--color-neon-composer-border);
+  border-radius: var(--radius-neon-full);
+  background: var(--color-neon-composer-surface);
+  box-shadow: var(--neon-composer-shadow, 0 4px 16px rgba(0, 0, 0, 0.25));
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.neon-composer--final .neon-composer-pill:focus-within {
+  border-color: rgba(129, 74, 200, 0.55);
+  box-shadow: 0 8px 32px rgba(129, 74, 200, 0.2);
+}
+
+.neon-composer--final .neon-composer-pill--listening {
+  border-color: rgba(129, 74, 200, 0.55);
+  box-shadow: 0 0 0 3px rgba(129, 74, 200, 0.18);
+}
+
+.neon-composer--final .neon-composer-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.neon-composer--final .md-icon-button-host {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.neon-composer--final .md-icon-button-host md-filled-tonal-icon-button,
+.neon-composer--final .md-icon-button-host md-filled-icon-button {
+  width: 2.375rem;
+  height: 2.375rem;
+  min-width: 2.375rem;
+  min-height: 2.375rem;
+  box-shadow: none;
+}
+
+.neon-composer--final .md-icon-button-host md-filled-tonal-icon-button.md-icon-button--ghost {
+  --md-filled-tonal-icon-button-icon-color: var(--color-neon-composer-placeholder);
+  --md-filled-tonal-icon-button-hover-icon-color: var(--color-neon-composer-on-surface);
+  --md-filled-tonal-icon-button-focus-icon-color: var(--color-neon-composer-on-surface);
+  --md-filled-tonal-icon-button-pressed-icon-color: var(--color-neon-composer-on-surface);
+}
+
+.neon-composer--final .md-icon-button-host md-filled-tonal-icon-button svg,
+.neon-composer--final .md-icon-button-host md-filled-icon-button svg {
+  color: currentColor;
+}
+
+.neon-composer--final .neon-composer-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--color-neon-composer-on-surface);
+  min-height: 1.45rem;
+  max-height: 8rem;
+  padding: 0.4375rem 0.25rem;
+  font-family: inherit;
+}
+
+.neon-composer--final .neon-composer-input::placeholder {
+  color: var(--color-neon-composer-placeholder);
+}
+
+.neon-composer--final .neon-composer-input:disabled {
+  opacity: 0.65;
+}
+
+.neon-composer--final .neon-composer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.neon-composer--final .neon-composer-spin {
+  animation: neon-composer-spin 0.9s linear infinite;
+}
+
+@keyframes neon-composer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ——— Chatbot shell ——— */
+
+.neon-chatbot {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--neon-bg, var(--color-neon-surface-dim));
+  color: var(--neon-text, var(--color-neon-on-surface));
+}
+
+.neon-chatbot.neon-design-root--active {
+  min-height: 100%;
+}
+
+.neon-chatbot .neon-header {
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.neon-chatbot__messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: var(--neon-max-width, 768px);
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 1rem;
+  overflow-y: auto;
+}
+
+.neon-chatbot__scroll-anchor {
+  height: 0;
+  overflow: hidden;
+}
+
+.neon-chatbot .neon-welcome-screen,
+.neon-chatbot .neon-footer {
+  width: 100%;
+}
+
+.neon-chatbot .neon-welcome-screen__inner,
+.neon-chatbot .neon-footer__inner {
+  width: 100%;
+}
+
+/* Agent bubble — content width, expandable up to full row */
+.neon-chat-row--agent .neon-chat-bubble-wrap {
+  display: inline-flex;
+  max-width: calc(100% - 3rem);
+  min-width: 0;
+}
+
+.neon-chat-row--agent .neon-chat-bubble.neon-chat-bubble--agent {
+  max-width: 100%;
+}

@@ -14,7 +14,7 @@ export default function NeonAvatar({
         role="img"
         aria-label="You"
       >
-        <User size={size === 'sm' ? 16 : 20} aria-hidden />
+        <User size={size === 'sm' ? 14 : 20} aria-hidden />
       </div>
     )
   }

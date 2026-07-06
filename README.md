@@ -1,8 +1,20 @@
 # neon-design
 
-Reusable **Neon.ai** UI components and design tokens for demo apps (chat bubbles, composer, header, footer, options panel, buttons).
+Reusable **Neon.ai** UI components and design tokens.
 
-Includes a **component showcase** and a **cursor rules preview** toggle for draft brand guidelines in `cursorrules-tester.md`.
+## Layout
+
+```
+final/
+  components/       NeonChatBubble, NeonComposer, NeonAvatar, NeonHeader, …
+  tailwind.css      Tailwind v4 + MD3 token bridge
+  neon-components.css  Component styles (header, options, avatar, welcome)
+  neon-tokens.js    Design tokens (dark + light)
+  useNeonTheme.js   Theme hook (system / light / dark)
+demo/
+  ShowcasePage.jsx  Local component gallery (dev only)
+  main.jsx          Vite entry
+```
 
 ## Quick start (showcase)
 
@@ -11,68 +23,61 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** — the showcase lists every component with live previews.
+Open **http://localhost:5173**
 
 ## Using in another project
 
-Install from GitHub:
-
 ```bash
-npm install github:NeonSeigne/neon-design
-```
-
-Or link locally during development:
-
-```bash
-npm install ../neon-design
+npm install /path/to/neon-design
 ```
 
 ```jsx
+import 'neon-design'  // loads tailwind.css + neon-components.css
 import {
   NeonChatBubble,
   NeonComposer,
   NeonHeader,
-  NeonFooter,
-  NeonOptionsPanel,
+  NeonAvatar,
+  useNeonTheme,
+  NEON_TOKENS_BY_THEME,
 } from 'neon-design'
 ```
 
-Importing from `neon-design` loads `neon-design.css` automatically.
-
-### Vite alias (monorepo / sibling folder)
+Or import styles separately:
 
 ```js
-// vite.config.js
-resolve: {
-  alias: {
-    'neon-design': path.resolve(__dirname, '../neon-design'),
-  },
-},
+import 'neon-design/tailwind'
+import 'neon-design/styles'
 ```
 
-## Components
+Wrap your app in `.neon-design-root` and optionally use `useNeonTheme()` for light/dark/system.
 
-| Export | Purpose |
-|--------|---------|
-| `NeonAvatar` | User / persona avatars |
-| `NeonChatBubble` | Assistant & user message rows (markdown) |
-| `NeonComposer` | Pill input with mic, send, settings slot |
-| `NeonHeader` | Top bar (reset, center, actions slots) |
-| `NeonFooter` | Hero landing or sticky chat footer |
-| `NeonOptionsPanel` | Options dropdown sections |
-| `NeonButton` | Primary CTA buttons |
-| `ShowcasePage` | Full component gallery page |
-| `CursorRulesPreview*` | Toggle to preview draft Cursor brand rules |
+```jsx
+import { useRef } from 'react'
+import { useNeonTheme } from 'neon-design'
 
-## Brand rules draft
+function App() {
+  const rootRef = useRef(null)
+  useNeonTheme(rootRef)
 
-See `cursorrules-tester.md` for the JSON rule set (typography, 60-30-10 colors, MD3 layout). Use the showcase **Test cursor rules** button to preview tokens before promoting to `.cursor/rules/`.
+  return (
+    <div ref={rootRef} className="neon-design-root">
+      {/* your UI */}
+    </div>
+  )
+}
+```
+
+## Styling stack
+
+- **Tailwind CSS v4** — layout, spacing (`neon-*` utilities)
+- **@material/web** — direct `md-*` buttons and progress (no React wrapper)
+- **MD3 bridge** — `@theme` tokens → `--md-sys-color-*` on `.neon-design-root`
 
 ## Assets
 
-Place persona/hero images in your app's `public/` folder:
+Place in your app's `public/`: `/neon-ai-hero.png`, `/neon-ai-persona.png`
 
-- `/neon-ai-hero.png`
-- `/neon-ai-persona.png`
+## Cursor rules
 
-The showcase `public/` folder includes copies for local dev.
+Canonical design rules: `.cursor/rules/neon-ai-design.mdc`

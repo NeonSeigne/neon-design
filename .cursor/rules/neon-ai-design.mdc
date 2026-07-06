@@ -1,0 +1,146 @@
+---
+description: Neon.ai design system — Tailwind + MD3 + @material/web (canonical rules)
+alwaysApply: true
+---
+
+# Neon.ai Design System
+
+Canonical rules for this repo.
+
+## Stack
+
+| Layer | Tool | Location |
+|-------|------|----------|
+| Layout & spacing | **Tailwind CSS v4** | `final/tailwind.css` |
+| Interactive UI | **@material/web** (direct `md-*`) | `final/neon-material.register.js` |
+| Component styles | CSS | `final/neon-components.css` |
+| Showcase (dev only) | React demo | `demo/ShowcasePage.jsx` |
+
+Import order: `final/tailwind.css` first, then `final/neon-components.css`.
+
+## Tailwind conventions
+
+Use **`neon-*` theme utilities only** for brand UI — never default `indigo-*`, `violet-*`, or `purple-*` Tailwind presets for CTAs or surfaces.
+
+```jsx
+<div className="neon-panel flex flex-wrap gap-3">
+  <h2 className="font-display text-xl font-semibold text-neon-on-surface">Title</h2>
+</div>
+```
+
+**Component classes** (in `final/tailwind.css`):
+- `neon-panel`, `neon-section-head` — layout surfaces
+- `md-button-host` — wrap `md-*` buttons for flex sizing
+- `md-icon-button-host` — wrap circular `md-*-icon-button` elements
+- `md-btn-tertiary` — scoped tertiary filled (system actions only)
+- `neon-chat-row`, `neon-chat-bubble` — chat message layout
+
+## Color roles (dark theme)
+
+| MD3 role | Hex | Use |
+|----------|-----|-----|
+| primary | `#814AC8` | Filled CTAs |
+| tertiary | `#22ADD8` | System / pipeline (scoped `.md-btn-tertiary`) |
+| surface-container | `#0D0D0D` | Cards, panels |
+| on-surface | `#F8F9FA` | Body text |
+| action-emphasis | `#FFFFFF` | Outlined/text/elevated button labels (dark) |
+
+## Color roles (light theme)
+
+| MD3 role | Hex | Use |
+|----------|-----|-----|
+| primary | `#814AC8` | Filled CTAs (unchanged) |
+| tertiary | `#22ADD8` | System / pipeline |
+| surface-container | `#F2F2F7` | Cards, panels |
+| on-surface | `#1A1B22` | Body text |
+| action-emphasis | `#814AC8` | Outlined/text/elevated button labels (light) |
+| chatBubbleAgent | `#E9E9EB` | Agent bubble (iMessage light gray) |
+
+## Theming
+
+Light and dark modes share one token pipeline. Set `data-theme="light"` or `data-theme="dark"` on `.neon-design-root`, or use `useNeonTheme()` for system preference + manual override.
+
+```jsx
+import { useNeonTheme, NEON_TOKENS_BY_THEME } from '@neon-design'
+
+const { theme, resolvedTheme, setTheme } = useNeonTheme(rootRef)
+// theme: 'system' | 'light' | 'dark'
+// setTheme('light') — persisted in localStorage (neon-theme)
+const tokens = NEON_TOKENS_BY_THEME[resolvedTheme]
+```
+
+CSS applies light tokens via `[data-theme="light"]` and `@media (prefers-color-scheme: light)` on `.neon-design-root:not([data-theme="dark"])`. `--neon-*` vars in `final/neon-components.css` follow the same selectors.
+
+Colors flow through `--md-sys-color-*` on `.neon-design-root` — do not set hex on individual buttons.
+
+## Buttons (direct Material Web)
+
+Use native `md-*` elements — **no React wrapper**. Register in `final/neon-material.register.js`.
+
+| Emphasis | Element | Neon use |
+|----------|---------|----------|
+| Highest | `md-filled-button` | Get started, Complete, Confirm |
+| High | `md-filled-tonal-button` | Learn more, Next |
+| Medium | `md-outlined-button` | Back, Cancel |
+| Low | `md-text-button` | Toolbar, View docs |
+| Elevated | `md-elevated-button` | Rare — busy backgrounds only |
+| System | `md-filled-button` + `.md-btn-tertiary` | Pipeline / system actions |
+| Icon | `IconButton` (default elevated) | Toolbar, header actions |
+
+```jsx
+<IconButton label="Close">…</IconButton>
+<IconButton label="Export" outline>…</IconButton>
+<IconButton label="Send" filled>…</IconButton>
+```
+
+```jsx
+<span className="md-button-host">
+  <md-filled-button>
+    <span className="md-button-label">Get started</span>
+  </md-filled-button>
+</span>
+
+<span className="md-button-host">
+  <md-filled-button className="md-btn-tertiary">
+    <span className="md-button-label">System action</span>
+  </md-filled-button>
+</span>
+```
+
+Wrap labels in `<span className="md-button-label">` for React slot projection. Icons use `slot="icon"` on SVG in labeled buttons; icon-only buttons pass SVG as direct children of `IconButton`. Default icon button is elevated (`md-filled-tonal-icon-button` + shadow); use `outline` or `filled` props for other variants.
+
+Reference: `demo/ButtonsDocSection.jsx` — mirrors material-web.dev/components/button/
+
+## Chat bubble
+
+Use `NeonChatBubble` from `final/components/NeonChatBubble.jsx`.
+
+| Prop | Type | Default | Notes |
+|------|------|---------|-------|
+| `side` | `'User' \| 'Agent'` | `'Agent'` | Row alignment and avatar side |
+| `content` | `string` | `''` | Message body |
+| `loading` | `boolean` | `false` | Animated `...` when true and no content |
+| `markdown` | `boolean` | `true` | Agent only; User renders plain text |
+| `bubbleColor` | `string` | — | Optional bubble background override |
+| `textColor` | `string` | — | Optional bubble text override |
+
+Default bubble colors (iMessage-style): Agent `#3A3A3C`, User `#0A84FF` — via `NEON_TOKENS.chatBubbleAgent` / `chatBubbleUser`.
+
+```jsx
+<NeonChatBubble side="Agent" senderName="Neon.ai" content="Hello **world**" />
+<NeonChatBubble side="User" senderName="You" content="Hi there" markdown={false} />
+<NeonChatBubble side="Agent" senderName="Neon.ai" loading />
+<NeonChatBubble side="User" bubbleColor="#814AC8" textColor="#FFFFFF" content="Custom color" markdown={false} />
+```
+
+Reference: `demo/ChatBubbleDocSection.jsx` — showcase with demo-only color pickers.
+
+## Anti-patterns
+
+- No React button wrapper — use `md-*` directly
+- No Tailwind `indigo-*` / `violet-*` for brand CTAs
+- No inline `style={{ backgroundColor }}` on buttons
+- No global tertiary override — use `.md-btn-tertiary` only where needed
+- Brand copy: **Neon.ai** only
+
+Register new `md-*` elements in `final/neon-material.register.js`.

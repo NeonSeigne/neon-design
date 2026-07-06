@@ -15,10 +15,10 @@ Open **http://localhost:5173** — the showcase lists every component with live 
 
 ## Using in another project
 
-Install from GitHub (once published):
+Install from GitHub:
 
 ```bash
-npm install github:YOUR_ORG/neon-design
+npm install github:NeonSeigne/neon-design
 ```
 
 Or link locally during development:
